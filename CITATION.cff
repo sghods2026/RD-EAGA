@@ -3,14 +3,13 @@ message: "If you use this software or data, please cite the associated RD-EAGA m
 title: "RD-EAGA reproducibility repository"
 version: 1.0.0
 # TODO(owner): set the release date and fill in real author metadata before publishing.
-date-released: "2026-10-03"
+date-released: "2026-12-05"
 authors:
   - family-names: "TODO-family-name"
     given-names: "TODO-given-name"
     # orcid: "https://orcid.org/0000-0000-0000-0000"
     # affiliation: "TODO"
 repository-code: "https://github.com/sghods2026/RD-EAGA"
-# TODO(owner): uncomment after the Zenodo release is minted:
-# doi: "10.5281/zenodo.XXXXXXX"
+doi: "10.5281/zenodo.24865186"
 license: MIT
 abstract: "Code, topologies, trained checkpoint and executed results for the manuscript 'RD-EAGA: An Uncertainty- and Diversity-Aware Extension of Embedding-Assisted Genetic Algorithms for Constrained 6G-Style Communication-Computing Networks'."

@@ -1,12 +1,14 @@
 # RD-EAGA Reproducibility Repository
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24865186.svg)](https://doi.org/10.5281/zenodo.24865186)
+
 Code, data, trained checkpoint and result files for the manuscript
 
 > **RD-EAGA: An Uncertainty- and Diversity-Aware Extension of Embedding-Assisted Genetic Algorithms for Constrained 6G-Style Communication-Computing Networks**
 
 - Repository: https://github.com/sghods2026/RD-EAGA
 - Version used in the manuscript: release `v1.0.0`
-- Archived release DOI (Zenodo): `10.5281/zenodo.XXXXXXX` <!-- replace after the Zenodo release is minted -->
+- Archived release DOI (Zenodo, v1.0.0): [10.5281/zenodo.24865186](https://doi.org/10.5281/zenodo.24865186) (all versions: [10.5281/zenodo.24865185](https://doi.org/10.5281/zenodo.24865185))
 
 ## Purpose and reproduction boundary
 This is an *independent, reduced-profile reimplementation and extension* of the Embedding-Assisted GA (EAGA) idea, not a bit-for-bit reproduction of the source paper (whose code, seeds and trained weights are not public). It contains the methods compared in the manuscript (Dijkstra, CGA, EAGA, RD-EAGA and an ACO-seeded GA proxy), the quality-predictor training code, the benchmark/ablation drivers, the executed raw results, and the analysis scripts for the manuscript tables. Benchmark rows are scenario-level aggregates (no per-demand identifiers); no exact MILP/CSP baseline is included.
