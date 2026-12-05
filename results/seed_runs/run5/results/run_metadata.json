@@ -1,0 +1,43 @@
+{
+  "seed": 20260807,
+  "ga_config": {
+    "population_size": 10,
+    "generations": 15,
+    "stagnation": 3,
+    "mutation_rate": 0.1,
+    "crossover_rate": 0.8,
+    "tournament_size": 3,
+    "elite": 1,
+    "path_pool_size": 15,
+    "penalty_scale": 100.0,
+    "candidate_populations": 4
+  },
+  "train_config": {
+    "samples": 1200,
+    "epochs": 45,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "hidden": 64,
+    "kernels": 4,
+    "dropout": 0.15,
+    "validation_fraction": 0.2
+  },
+  "loads": [
+    50,
+    75,
+    100,
+    200
+  ],
+  "repetitions": 1,
+  "ablation_repetitions": 5,
+  "topology_source_requested": "auto",
+  "workers": 4,
+  "training_topology_source": "bundled TopoHub/SNDlib GML",
+  "software": {
+    "python": "3.13.5 (main, May  5 2026, 21:05:52) [GCC 14.2.0]",
+    "torch": "2.10.0+cpu",
+    "networkx": "3.6.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  }
+}

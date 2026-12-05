@@ -1,0 +1,6 @@
+{"configuration": "germany50, 200 samples, 15 epochs, root seed 20260803, quick GA profile, bundled GML topologies",
+ "torch": "2.10.0",
+ "retrained": {"val_mae_fitness": 4.152749, "val_mape": 0.274467, "best_val_loss": 0.198768, "label_mean": 2.892484, "label_std": 0.404726},
+ "distributed_checkpoint": {"val_mae_fitness": 4.1527491, "val_mape": 0.2744666, "best_val_loss": 0.1987685, "label_mean": 2.892484, "label_std": 0.404726},
+ "max_abs_weight_difference": 6.26e-07,
+ "conclusion": "The distributed checkpoint is regenerated from the released code, data and seed (differences are single-precision round-off). Requires the bundled GML topologies to be found by load_topology (see src/load_topology.patch)."}

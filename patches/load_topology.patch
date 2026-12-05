@@ -1,0 +1,44 @@
+--- supp/src/eaga_reproduction.py.orig	2026-11-16 06:46:46.028389450 +0330
++++ supp/src/eaga_reproduction.py	2026-11-16 06:46:46.047370519 +0330
+@@ -8,6 +8,7 @@
+ import os
+ import random
+ import time
++import warnings
+ from dataclasses import dataclass, asdict
+ from pathlib import Path
+ from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+@@ -80,8 +81,13 @@
+ 
+     # The reproducibility bundle ships the exact public SNDlib topology
+     # definitions obtained from TopoHub. This avoids a network dependency.
+-    local_gml = Path(__file__).resolve().parent.parent / "data" / f"{key}.gml"
+-    if source in {"auto", "topohub"} and local_gml.exists():
++    # The files are searched in data/ and data/topologies/ (the latter is the
++    # layout of the released archive).
++    data_dir = Path(__file__).resolve().parent.parent / "data"
++    local_gml = next((c for c in (data_dir / f"{key}.gml", data_dir / "topologies" / f"{key}.gml") if c.exists()), None)
++    if source == "bundled" and local_gml is None:
++        raise FileNotFoundError(f"Bundled topology file for '{key}' not found in {data_dir} or {data_dir / 'topologies'}")
++    if source in {"auto", "topohub", "bundled"} and local_gml is not None:
+         g = nx.read_gml(local_gml, label="id")
+         g = nx.convert_node_labels_to_integers(nx.Graph(g), ordering="sorted")
+         g.graph["topology_source"] = "bundled TopoHub/SNDlib GML"
+@@ -100,6 +106,8 @@
+         except Exception:
+             if source == "topohub":
+                 raise
++    if source == "auto":
++        warnings.warn(f"No real topology found for '{key}'; using the deterministic scale-matched surrogate graph. Results will NOT match the published results.", RuntimeWarning)
+     n, m, seed = TOPOLOGY_SPECS[key]
+     return _connected_graph_with_exact_edges(n, m, seed)
+ 
+@@ -1051,7 +1059,7 @@
+     ap = argparse.ArgumentParser()
+     ap.add_argument("--output", default=".")
+     ap.add_argument("--seed", type=int, default=20260803)
+-    ap.add_argument("--topology-source", choices=["auto", "surrogate", "topohub"], default="auto")
++    ap.add_argument("--topology-source", choices=["auto", "surrogate", "topohub", "bundled"], default="auto")
+     ap.add_argument("--train-samples", type=int, default=2500)
+     ap.add_argument("--epochs", type=int, default=80)
+     ap.add_argument("--repetitions", type=int, default=5)

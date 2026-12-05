@@ -1,0 +1,7 @@
+{
+  "best_val_loss": 0.1987684667110443,
+  "val_mae_fitness": 4.152749061584473,
+  "val_mape": 0.2744665741920471,
+  "training_seconds": 5.7648414550001235,
+  "epochs_run": 15
+}

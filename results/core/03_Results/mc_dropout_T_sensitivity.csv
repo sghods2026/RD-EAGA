@@ -1,0 +1,3 @@
+comparison,mean_abs_mean_difference,median_abs_mean_difference,mean_abs_sigma_difference,median_abs_sigma_difference
+T=3 vs T=10,0.27228895,0.20958042,0.1545532,0.14103276
+T=3 vs T=20,0.2095786,0.16625023,0.14772637,0.11872942
