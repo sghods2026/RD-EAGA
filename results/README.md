@@ -5,7 +5,9 @@
 | `benchmark_raw.csv`, `benchmark_summary.csv` | 800 scenario rows (4 topologies x 4 loads x 10 seeds x 5 methods) and their per-scenario summary |
 | `seed_runs/run1..run10/` | per-seed outputs that were merged into `benchmark_raw.csv` (run *i* = seed 20260802+*i*); `run9` lacks `run_metadata.json` and three runtime plots, see `seed_runs/run9/NOTE.md` |
 | `seed_cluster/` | Tables 10, 11, 19, G1 (regenerate with `scripts/seed_cluster_analysis.py`) |
-| `ablation_*.csv`, `table15_bootstrap_ci.csv`, `beta_lambda_sensitivity_*.csv` | ablation and beta-lambda sensitivity |
+| `ablation_*.csv`, `table15_bootstrap_ci.csv` | ablation |
+| `beta_lambda_sensitivity_raw.csv`, `beta_lambda_sensitivity_summary.csv` | archived beta-lambda grid (size-matched surrogate graphs; manuscript Table 20, D1, Fig. 12) |
+| `beta_lambda_sensitivity_bundled_*.csv` | same grid re-executed on the bundled SNDlib graphs |
 | `mc_dropout_*.csv`, `mc_score_populations_*.csv` | MC-dropout calibration / T sensitivity |
 | `random_compute_robustness_summary.csv` | random compute-node placement robustness |
 | `training_sensitivity_seeds*.csv` | Table 21 |

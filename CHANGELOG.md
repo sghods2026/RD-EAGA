@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.0
+- `scripts/beta_lambda_sensitivity.py`: driver for the beta-lambda grid (Table 20, Appendix D, Fig. 12); documents that the archived grid used the size-matched surrogate graphs.
+- `results/beta_lambda_sensitivity_bundled_{raw,summary}.csv`: the same grid on the bundled SNDlib graphs.
+- `figures/fig02_topologies.{pdf,png}`: Fig. 2 regenerated from `data/topologies/` (vector PDF, 600 dpi PNG).
+- `CITATION.cff`: author metadata; README notes that Table G1 is auxiliary.
+
 ## v1.0.0 - public release accompanying the manuscript
 - `results/seed_runs/` flattened to `run1..run10/` to match manuscript Appendix B (contents unchanged).
 - `figures/fig02_topologies.png` added (copy of `results/core/04_Figures/sndlib_topologies.png`, manuscript Fig. 2).

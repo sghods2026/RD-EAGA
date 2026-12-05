@@ -1,14 +1,14 @@
 # RD-EAGA Reproducibility Repository
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24865186.svg)](https://doi.org/10.5281/zenodo.24865186)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24865185.svg)](https://doi.org/10.5281/zenodo.24865185)
 
 Code, data, trained checkpoint and result files for the manuscript
 
 > **RD-EAGA: An Uncertainty- and Diversity-Aware Extension of Embedding-Assisted Genetic Algorithms for Constrained 6G-Style Communication-Computing Networks**
 
 - Repository: https://github.com/sghods2026/RD-EAGA
-- Version used in the manuscript: release `v1.0.0`
-- Archived release DOI (Zenodo, v1.0.0): [10.5281/zenodo.24865186](https://doi.org/10.5281/zenodo.24865186) (all versions: [10.5281/zenodo.24865185](https://doi.org/10.5281/zenodo.24865185))
+- Version used in the manuscript: release `v1.1.0` (adds the beta-lambda driver to `v1.0.0`)
+- Zenodo DOI, all versions: [10.5281/zenodo.24865185](https://doi.org/10.5281/zenodo.24865185); v1.0.0: [10.5281/zenodo.24865186](https://doi.org/10.5281/zenodo.24865186); the v1.1.0 DOI is listed on the Zenodo record
 
 ## Purpose and reproduction boundary
 This is an *independent, reduced-profile reimplementation and extension* of the Embedding-Assisted GA (EAGA) idea, not a bit-for-bit reproduction of the source paper (whose code, seeds and trained weights are not public). It contains the methods compared in the manuscript (Dijkstra, CGA, EAGA, RD-EAGA and an ACO-seeded GA proxy), the quality-predictor training code, the benchmark/ablation drivers, the executed raw results, and the analysis scripts for the manuscript tables. Benchmark rows are scenario-level aggregates (no per-demand identifiers); no exact MILP/CSP baseline is included.
@@ -25,14 +25,15 @@ scripts/seed_cluster_analysis.py        Tables 10, 11, 19, G1 (seed-cluster boot
 scripts/train_size_sensitivity.py       Table 21 (training-size/epoch sensitivity, 5 seeds)
 scripts/generation_budget_sensitivity.py  Appendix F, Tables F1-F2 (+ --replay benchmark replay check)
 scripts/retrain_checkpoint_check.py     retrains the checkpoint and compares with models/population_quality_gmm.pt
+scripts/beta_lambda_sensitivity.py      Table 20, Appendix D, Fig. 12 (beta-lambda grid)
 scripts/make_figures.py                 manuscript figures (PDF + 600 dpi PNG) -> figures/
 data/topologies/*.gml           public SNDlib/TopoHub topologies (abilene, geant, janos-us-ca, giul39, germany50)
 models/                         distributed checkpoint (200 samples, 15 epochs, seed 20260803) + training history
 results/                        executed outputs (see results/README.md)
 results/seed_runs/run1..run10/  the ten per-seed benchmark runs (run i = root seed 20260802+i)
-results/seed_cluster/           regenerated Tables 10, 11, 19, G1
+results/seed_cluster/           regenerated Tables 10, 11, 19 (G1 = auxiliary failure-penalised utility, not reported in the manuscript)
 results/superseded/             earlier analyses kept only for traceability - do not cite
-figures/                        manuscript figures (vector PDF + PNG; fig02 topology overview PNG only)
+figures/                        manuscript figures (vector PDF + PNG)
 environment/requirements.txt    pinned dependencies
 patches/load_topology.patch     diff of the topology-loader fix (already applied in src/)
 ```
@@ -71,7 +72,7 @@ The full paper-parameter profile of Appendix A.3 (10000 samples, 250 epochs, 100
 ## Reproducing the manuscript tables
 | Table | Command (repository root) | Output |
 |---|---|---|
-| 10, 11, 19, G1 | `python scripts/seed_cluster_analysis.py --raw results/benchmark_raw.csv --out results/seed_cluster` (~1 s; 20,000 bootstrap draws, rng seed 20260803) | `results/seed_cluster/table10_method_means.csv`, `table11_relative_change.csv`, `table19_seed_cluster_tests.csv`, `tableG1_failure_penalised_utility.csv` |
+| 10, 11, 19 (+ auxiliary G1, not reported in the manuscript) | `python scripts/seed_cluster_analysis.py --raw results/benchmark_raw.csv --out results/seed_cluster` (~1 s; 20,000 bootstrap draws, rng seed 20260803) | `results/seed_cluster/table10_method_means.csv`, `table11_relative_change.csv`, `table19_seed_cluster_tests.csv`, `tableG1_failure_penalised_utility.csv` |
 | 21 | `python scripts/train_size_sensitivity.py --out results/training_sensitivity_seeds.csv` (30 trainings; one seed = 6 trainings took 16 s, ~1.5 min estimated for all 5 seeds) | `results/training_sensitivity_seeds*.csv` |
 | F1, F2 | (~25 s on 2 cores) `python scripts/generation_budget_sensitivity.py --out results/generation_sensitivity_seeds.csv --replay results/benchmark_replay_check.csv` | `results/generation_sensitivity_seeds*.csv`, `results/benchmark_replay_check.csv` |
 | Checkpoint check | `python scripts/retrain_checkpoint_check.py --out results/checkpoint_retrain_check.json` (~2 min) | retrained vs. distributed checkpoint: MAE 4.1527, MAPE 27.45 %, max weight difference 6e-7 |
@@ -80,7 +81,14 @@ The full paper-parameter profile of Appendix A.3 (10000 samples, 250 epochs, 100
 Smoke-test options: `train_size_sensitivity.py --n-seeds 1 --samples 50 --epochs 5`, `generation_budget_sensitivity.py --n-seeds 1 --budgets 5 --demands 5`.
 
 ## Beta-lambda sensitivity grid (Section 4 / Appendix D)
-`results/beta_lambda_sensitivity_raw.csv` (100 rows) and `results/beta_lambda_sensitivity_summary.csv` hold the executed post-hoc grid: beta in {0, 0.15, 0.35, 0.55, 0.75} x lambda in {0, 1.5, 3.0, 4.5, 6.0}; topologies Abilene and GEANT; load 30; seeds 20260901 and 20260902; shipped checkpoint. The main benchmark uses beta = 0.35 and lambda = 3.0, fixed before this grid was run.
+Post-hoc grid beta in {0, 0.15, 0.35, 0.55, 0.75} x lambda in {0, 1.5, 3.0, 4.5, 6.0}; Abilene and GEANT; 30 sequential demands; root seeds 20260901 and 20260902; shipped checkpoint. The main benchmark uses beta = 0.35 and lambda = 3.0, fixed before this grid was run.
+
+| Output | Command (repository root, ~15 s each) |
+|---|---|
+| `results/beta_lambda_sensitivity_raw.csv`, `_summary.csv` (archived; manuscript Table 20, Table D1, Fig. 12) | `python scripts/beta_lambda_sensitivity.py --compare results/beta_lambda_sensitivity_raw.csv --out /tmp/bl_raw.csv` |
+| `results/beta_lambda_sensitivity_bundled_raw.csv`, `_summary.csv` (same grid on the SNDlib graphs) | `python scripts/beta_lambda_sensitivity.py --topology-source bundled --out results/beta_lambda_sensitivity_bundled_raw.csv` |
+
+**Topology source of the archived grid.** The archived grid was produced with the size-matched synthetic graphs returned by `load_topology(name, "surrogate")` (Abilene 12 nodes / 15 links, GEANT 22 / 36), i.e. the loader fallback that was active before the fix listed in `CHANGELOG.md`; the script's default `--topology-source surrogate` reproduces it (RD-EAGA is stochastic through MC-dropout: 51/100 rows match exactly in success rate, the 25 grid-cell mean success rates agree within 0.009). On the bundled SNDlib graphs the grid-cell mean success is 0.750-0.767 and mean cost 20.32-20.76, with the same flat pattern (manuscript Appendix D).
 
 ## Determinism notes
 - Dijkstra, CGA, EAGA and the ACO-seeded GA proxy reproduce the archived `results/benchmark_raw.csv` **exactly** (success, cost, delay, throughput, generations) for the same seeds; only runtime columns vary with hardware.

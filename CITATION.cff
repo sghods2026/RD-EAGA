@@ -1,15 +1,17 @@
 cff-version: 1.2.0
 message: "If you use this software or data, please cite the associated RD-EAGA manuscript."
 title: "RD-EAGA reproducibility repository"
-version: 1.0.0
-# TODO(owner): set the release date and fill in real author metadata before publishing.
+version: 1.1.0
 date-released: "2026-12-05"
 authors:
-  - family-names: "TODO-family-name"
-    given-names: "TODO-given-name"
-    # orcid: "https://orcid.org/0000-0000-0000-0000"
-    # affiliation: "TODO"
+  - family-names: "Ghods"
+    given-names: "S."
+    email: "s.ghods@iau.ac.ir"
+    affiliation: "Department of Mathematics, Se. C., Islamic Azad University, Semnan, Iran"
+  - family-names: "Yahyaei"
+    given-names: "S."
+    affiliation: "Department of Electrical and Computer Engineering, Se. C., Islamic Azad University, Semnan, Iran"
 repository-code: "https://github.com/sghods2026/RD-EAGA"
-doi: "10.5281/zenodo.24865186"
+doi: "10.5281/zenodo.24865185"  # concept DOI (all versions); v1.0.0 = 10.5281/zenodo.24865186
 license: MIT
 abstract: "Code, topologies, trained checkpoint and executed results for the manuscript 'RD-EAGA: An Uncertainty- and Diversity-Aware Extension of Embedding-Assisted Genetic Algorithms for Constrained 6G-Style Communication-Computing Networks'."
